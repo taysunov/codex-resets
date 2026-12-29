@@ -1,0 +1,13 @@
+.DS_Store
+/output/
+.env
+.env.*
+node_modules/
+*.sqlite*
+*.log
+*.zip
+*.app/
+*.pem
+*.key
+**/shared-bot.*
+**/telegram.json*

@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!VERSION
+!scripts/
+scripts/*
+!scripts/core.js
+!scripts/telegram/
+scripts/telegram/*
+!scripts/telegram/*.js

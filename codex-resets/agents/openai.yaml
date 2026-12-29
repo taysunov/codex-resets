@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Reset Alerts"
+  short_description: "Проверка анонсов и настройка уведомлений о сбросах"
+  default_prompt: "$codex-resets Проверь ближайший внеплановый сброс Codex и покажи время в моём часовом поясе."

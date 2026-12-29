@@ -1,0 +1,33 @@
+name: codex-reset-alerts
+x-bot: &common
+  build: .
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  mem_limit: 192m
+services:
+  bot:
+    <<: *common
+    command: ["serve"]
+    restart: unless-stopped
+    stop_grace_period: 45s
+    volumes:
+      - bot-settings:/config:ro
+      - bot-data:/state
+    logging:
+      driver: json-file
+      options: {max-size: "2m", max-file: "2"}
+  setup:
+    <<: *common
+    profiles: [tools]
+    volumes: [bot-settings:/config]
+  check:
+    <<: *common
+    profiles: [tools]
+    command: ["check"]
+    tmpfs: ["/tmp:size=8m,mode=1777"]
+volumes:
+  bot-settings:
+  bot-data:
