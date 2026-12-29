@@ -1,3 +1,5 @@
+// Copyright (C) 2026 taysunov
+// SPDX-License-Identifier: GPL-3.0-only
 // Append to core.js for a standalone, PRIVATE Google Apps Script project.
 // Read setup in notifications.md. No token belongs in this file or in chat.
 function cloudSettings_() {

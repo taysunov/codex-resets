@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (C) 2026 taysunov
+# SPDX-License-Identifier: GPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ "$(uname -s)" != Darwin ]; then echo "Эта сборка поддерживает macOS."; exit 1; fi

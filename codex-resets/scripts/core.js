@@ -1,3 +1,5 @@
+// Copyright (C) 2026 taysunov
+// SPDX-License-Identifier: GPL-3.0-only
 // Shared by Node and Apps Script. No network calls, credentials or model calls.
 const MINUTE = 60000, DAY = 86400000;
 const feeds = {

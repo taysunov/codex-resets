@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (C) 2026 taysunov
+# SPDX-License-Identifier: GPL-3.0-only
 set -eu
 cd "$(dirname "$0")"
 if [ "$(uname -s)" != Darwin ]; then echo "Эта сборка поддерживает macOS."; exit 1; fi
@@ -24,7 +26,7 @@ case "$choice" in
        exit
      fi ;;
   3) exec /bin/bash ./setup-bot.command ;;
-  4) if [ -f references/cloud-setup.html ]; then open references/cloud-setup.html; elif [ -f ../cloud-setup.html ]; then open ../cloud-setup.html; else echo "Откройте cloud-setup.html из архива."; fi; exit ;;
+  4) if [ -f references/cloud-setup.html ]; then open references/cloud-setup.html; else echo "Файл references/cloud-setup.html не найден. Проверьте установку скилла."; fi; exit ;;
 esac
 if ! command -v node >/dev/null 2>&1; then
   if [ "$choice" = 2 ] && [ -s shared-bot.json ]; then

@@ -1,3 +1,5 @@
+// Copyright (C) 2026 taysunov
+// SPDX-License-Identifier: GPL-3.0-only
 "use strict";
 const core = require("../core");
 const leads = [0,15,30,60];

@@ -1,3 +1,5 @@
+// Copyright (C) 2026 taysunov
+// SPDX-License-Identifier: GPL-3.0-only
 // Preloaded in disposable integration containers only. Never forwards any request.
 "use strict";
 const assert=require("node:assert/strict");

@@ -1,10 +1,17 @@
 #!/bin/bash
+# Copyright (C) 2026 taysunov
+# SPDX-License-Identifier: GPL-3.0-only
 set -euo pipefail
 cd "$(dirname "$0")/../codex-resets"
 mock="$(cd ../tests && pwd)/mock-telegram.cjs"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+# Reproduce a skill update on a Mac with a private umask.
+(umask 077; cp -R compose.yaml .dockerignore Dockerfile LICENSE VERSION scripts "$tmp/")
+cd "$tmp"
 project="codex-resets-e2e-$$-$RANDOM"
 compose() { docker compose -p "$project" "$@"; }
-cleanup() { compose down --volumes --rmi local; }
+cleanup() { compose --profile tools down --volumes --rmi local; rm -rf "$tmp"; }
 trap cleanup EXIT
 compose build --quiet setup bot
 trial() {

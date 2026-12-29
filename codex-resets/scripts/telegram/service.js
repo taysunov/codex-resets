@@ -1,3 +1,5 @@
+// Copyright (C) 2026 taysunov
+// SPDX-License-Identifier: GPL-3.0-only
 "use strict";
 const fs = require("node:fs");
 const {DatabaseSync} = require("node:sqlite");
